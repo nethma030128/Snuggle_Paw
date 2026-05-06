@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Available Veterinarians - Snugglepaws</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #001F3F;
+        }
+        .card {
+            transition: transform 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        .navbar {
+            background-color: #497d81;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-nav .nav-link {
+            color: white;
+            transition: color 0.3s ease;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #82a399;
+            text-decoration: underline;
+        }
+        .dropdown-toggle::after {
+            margin-left: 10px;
+        }
+        footer {
+            background-color: #497d81;
+            color: white;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        footer .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 20px;
+            transition: color 0.3s ease;
+        }
+        footer .social-icons a:hover {
+            color: #82a399;
+        }
+    </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Snugglepaws</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Watch Shorts</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Report Animal</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Book Appointment</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Marketplace</a></li>
+          <!-- Account Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-person-circle"></i> Account
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="#">Profile</a></li>
+              <li><a class="dropdown-item" href="#">Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="SnugglepawsLogin.html">Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<!-- Main Content -->
+<div class="container my-5">
+<br><br>
+    <h1 style="color: white;" class="text-center mb-4">Available Veterinarians</h1>
+
+    <!-- Search and Filter Section with Location -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <input type="text" id="location" class="form-control" placeholder="Search by Location">
+        </div>
+        <div class="col-md-4">
+            <select id="filter" class="form-select">
+                <option value="">Filter by Specialty</option>
+                <option value="General">General</option>
+                <option value="Surgery">Surgery</option>
+                <option value="Emergency">Emergency</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" onclick="loadVeterinarians()">Search</button>
+        </div>
+    </div>
+    <br>
+
+    <!-- Veterinarian Profiles -->
+    <div name="vet-list" class="row">
+        <!-- Veterinarian Card Example -->
+        <div class="col-md-3 mb-4">
+            <div class="card">
+                <img src="vet.jpg" class="card-img-top" alt="Vet Photo">
+                <div class="card-body">
+                    <h5 class="card-title">Dr. Kamal Gunasena</h5>
+                    <p class="card-text"><strong>Specialty:</strong> Surgery</p>
+                    <p class="card-text"><strong>Location:</strong> Glle </p>
+                    <p class="card-text"><strong>Contact:</strong> 074 012 1548</p>
+                    <p class="card-text"><strong>Reviews:</strong> ★★★★☆</p>
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-primary" onclick="bookVet('Dr. Kamal Gunasena')">Book</button>
+                        <button class="btn btn-warning" onclick="messageVet('Dr. Kamal Gunasena')">Message</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+             <div class="col-md-3 mb-4">
+            <div class="card">
+                <img src="vet.jpg" class="card-img-top" alt="Vet Photo">
+                <div class="card-body">
+                    <h5 class="card-title">Dr. Kamal Gunasena</h5>
+                    <p class="card-text"><strong>Specialty:</strong> Surgery</p>
+                    <p class="card-text"><strong>Location:</strong> Glle </p>
+                    <p class="card-text"><strong>Contact:</strong> 074 012 1548</p>
+                    <p class="card-text"><strong>Reviews:</strong> ★★★★☆</p>
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-primary" onclick="bookVet('Dr. Kamal Gunasena')">Book</button>
+                        <button class="btn btn-warning" onclick="messageVet('Dr. Kamal Gunasena')">Message</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+             <div class="col-md-3 mb-4">
+            <div class="card">
+                <img src="vet.jpg" class="card-img-top" alt="Vet Photo">
+                <div class="card-body">
+                    <h5 class="card-title">Dr. Kamal Gunasena</h5>
+                    <p class="card-text"><strong>Specialty:</strong> Surgery</p>
+                    <p class="card-text"><strong>Location:</strong> Glle</p>
+                    <p class="card-text"><strong>Contact:</strong> 074 012 1548</p>
+                    <p class="card-text"><strong>Reviews:</strong> ★★★★☆</p>
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-primary" onclick="bookVet('Dr. Kamal Gunasena')">Book</button>
+                        <button class="btn btn-warning" onclick="messageVet('Dr. Kamal Gunasena')">Message</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+             <div class="col-md-3 mb-4">
+            <div class="card">
+                <img src="vet.jpg" class="card-img-top" alt="Vet Photo">
+                <div class="card-body">
+                    <h5 class="card-title">Dr. Kamal Gunasena</h5>
+                    <p class="card-text"><strong>Specialty:</strong> Surgery</p>
+                    <p class="card-text"><strong>Location:</strong> Glle</p>
+                    <p class="card-text"><strong>Contact:</strong> 074 012 1548</p>
+                    <p class="card-text"><strong>Reviews:</strong> ★★★★☆</p>
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-primary" onclick="bookVet('Dr. Kamal Gunasena')">Book</button>
+                        <button class="btn btn-warning" onclick="messageVet('Dr. Kamal Gunasena')">Message</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+             <div class="col-md-3 mb-4">
+            <div class="card">
+                <img src="vet.jpg" class="card-img-top" alt="Vet Photo">
+                <div class="card-body">
+                    <h5 class="card-title">Dr. Kamal Gunasena</h5>
+                    <p class="card-text"><strong>Specialty:</strong> Surgery</p>
+                    <p class="card-text"><strong>Location:</strong> Glle</p>
+                    <p class="card-text"><strong>Contact:</strong> 074 012 1548</p>
+                    <p class="card-text"><strong>Reviews:</strong> ★★★★☆</p>
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-primary" onclick="bookVet('Dr. Kamal Gunasena')">Book</button>
+                        <button class="btn btn-warning" onclick="messageVet('Dr. Kamal Gunasena')">Message</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add more veterinarian cards here as needed -->
+    </div>
+</div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <p>2024 Snugglepaws. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-twitter"></i></a>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
